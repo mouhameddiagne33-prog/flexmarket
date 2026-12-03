@@ -16,7 +16,7 @@ const CONFIG = {
       "nom": "Esprit Dev",
       "lieu": "Thiès",
       "whatsapp": "221767587977",
-      "code": "1111",
+      "code": "6692",
       "superAdmin": true,
       "actif": true
     },
@@ -24,7 +24,7 @@ const CONFIG = {
       "nom": "LastDead",
       "lieu": "Dakar",
       "whatsapp": "221761834342",
-      "code": "1811",
+      "code": "2222",
       "actif": true
     }
   ],
