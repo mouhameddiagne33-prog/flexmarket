@@ -7,7 +7,6 @@ Site front-end (HTML, CSS, JavaScript), sans backend.
 - `catalogue.html` : catalogue des comptes (filtres, grille)
 - `commandes.html` : commande directe sur WhatsApp
 - `vendre.html` : vendre un compte (admins, formulaire WhatsApp)
-- `transition.js` : animation de transition entre les pages (rideau coloré)
 - `admin.html` : espace admin (connexion par code personnel, ajout de comptes, vidéos max 2 min)
 - `style.css` : design et animations
 - `app.js` : logique du site public

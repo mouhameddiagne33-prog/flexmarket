@@ -85,7 +85,7 @@ $("#formAjout").onsubmit = async e => {
     await GH.ecrireFichier(media, f, `Média : ${titre}`);
     produits.push({
       id, titre, prix: Number($("#prix").value),
-      description: $("#desc").value.trim(), vendu: false, media, ajoutePar: admin.nom
+      description: $("#desc").value.trim(), vendu: false, media, ajoutePar: admin.nom, adminWhatsapp: admin.whatsapp
     });
     await GH.ecrire(PRODUITS, JSON.stringify(produits, null, 2), `Ajout : ${titre}`);
     e.target.reset();

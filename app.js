@@ -11,6 +11,37 @@ function contactDe(x) {
   return a ? a.whatsapp : CONFIG.whatsappPrincipal;
 }
 
+/* Confirmation animée (style paiement par carte) */
+const overlay = document.createElement("div");
+overlay.className = "succes";
+overlay.innerHTML = `<div class="box">
+  <svg viewBox="0 0 60 60" aria-hidden="true">
+    <circle class="cercle" cx="30" cy="30" r="26"/>
+    <path class="coche" d="M19 31 L26 38 L41 22"/>
+  </svg>
+  <h3>Commande envoyée</h3>
+  <p>WhatsApp s'ouvre pour finaliser avec le vendeur.</p>
+</div>`;
+document.body.appendChild(overlay);
+let tempo = null;
+function animerSucces() {
+  clearTimeout(tempo);
+  overlay.classList.remove("on");
+  void overlay.offsetWidth;
+  overlay.classList.add("on");
+  tempo = setTimeout(() => overlay.classList.remove("on"), 2600);
+}
+overlay.addEventListener("click", () => overlay.classList.remove("on"));
+
+/* Clic sur « Commander » : ouvre WhatsApp et affiche la confirmation */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-cmd]");
+  if (!a || !a.href) return;
+  e.preventDefault();
+  window.open(a.href, "_blank");
+  animerSucces();
+});
+
 /* Catalogue publié sur le site */
 async function getProduits() {
   try {
@@ -58,13 +89,14 @@ if (selAdmin) {
     const msg = `Bonjour ${a.nom}, je veux vendre un compte Flexity.\n` +
       `Titre : ${$("#vTitre").value}\nPrix souhaité : ${$("#vPrix").value} ${CONFIG.devise}\n` +
       `Description : ${$("#vDesc").value || "-"}`;
-    window.open(WA(a.whatsapp, msg), "_blank", "noopener");
+    window.open(WA(a.whatsapp, msg), "_blank");
+    animerSucces();
   };
 }
 
 /* Bouton commander (page commandes) */
 const btnCom = $("#btnCommander");
-if (btnCom) btnCom.href = WA(CONFIG.whatsappPrincipal, "Bonjour, je veux commander un compte Flexity.");
+if (btnCom) { btnCom.href = WA(CONFIG.whatsappPrincipal, "Bonjour, je veux commander un compte Flexity."); btnCom.dataset.cmd = ""; }
 
 /* Catalogue */
 let cache = null;
@@ -99,7 +131,7 @@ async function rendreCatalogue() {
       <div class="row">
         <b class="prix">${esc(x.prix)} ${CONFIG.devise}</b>
         ${x.vendu ? '<span class="btn small ghost">Vendu</span>' :
-          `<a class="btn small primary" target="_blank" rel="noopener"
+          `<a class="btn small primary" data-cmd target="_blank" rel="noopener"
              href="${WA(contactDe(x), `Bonjour, je veux commander : ${x.titre} (${x.prix} ${CONFIG.devise})`)}">Commander</a>`}
       </div>
     </article>`;
