@@ -25,7 +25,7 @@ const CONFIG = {
       "lieu": "Dakar",
       "whatsapp": "221761834342",
       "code": "1811",
-      "actif": true
+      "actif": false
     }
   ],
   "produitsInitiaux": [
