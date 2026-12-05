@@ -26,6 +26,13 @@ const CONFIG = {
       "whatsapp": "221761834342",
       "code": "1811",
       "actif": true
+    },
+    {
+      "nom": "Og__Bnc",
+      "lieu": "Lougua",
+      "whatsapp": "221784856959",
+      "code": "6959",
+      "actif": true
     }
   ],
   "produitsInitiaux": [
