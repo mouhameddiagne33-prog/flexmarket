@@ -32,7 +32,7 @@ const CONFIG = {
       "lieu": "Lougua",
       "whatsapp": "221784856959",
       "code": "6959",
-      "actif": true
+      "actif": false
     }
   ],
   "produitsInitiaux": [
