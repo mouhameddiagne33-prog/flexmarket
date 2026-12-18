@@ -1,14 +1,5 @@
 [
   {
-    "id": "p1795277478949",
-    "titre": "Premium",
-    "prix": 15000,
-    "description": "Level 120",
-    "vendu": true,
-    "media": "media/p1795277478949.mp4",
-    "ajoutePar": "LastDead"
-  },
-  {
     "id": "p1796459649831",
     "titre": "Compte premium niveau 130",
     "prix": 16000,
